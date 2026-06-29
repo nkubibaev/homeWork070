@@ -3,11 +3,23 @@ import type { Contact } from "../../types";
 
 interface Props {
     contact: Contact;
+    onClick: (contact: Contact) => void;
 }
 
-const ContactItem = ({ contact }: Props) => {
+const ContactItem = ({ contact, onClick }: Props) => {
     return (
-        <Card sx={{ mb: 2 }}>
+        <Card
+            onClick={() => onClick(contact)}
+            sx={{
+                mb: 2,
+                cursor: "pointer",
+                transition: "0.2s",
+                "&:hover": {
+                    boxShadow: 6,
+                    transform: "scale(1.01)",
+                },
+            }}
+        >
             <CardContent sx={{ display: "flex", alignItems: "center", gap: 2 }}>
                 <Avatar src={contact.photo} sx={{ width: 70, height: 70 }} />
 

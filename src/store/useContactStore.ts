@@ -6,14 +6,17 @@ interface ContactsState {
     contacts: Contact[];
     loading: boolean;
     createLoading: boolean;
+    deleteLoading: string | false;
     getContacts: () => Promise<void>;
     createContact: (contact: ApiContact) => Promise<void>;
+    deleteContact: (id: string) => Promise<void>;
 }
 
 export const useContactStore = create<ContactsState>((set) => ({
     contacts: [],
     loading: false,
     createLoading: false,
+    deleteLoading: false,
 
     getContacts: async () => {
         set({ loading: true });
@@ -41,6 +44,16 @@ export const useContactStore = create<ContactsState>((set) => ({
             await axiosApi.post("/contacts.json", contact);
         } finally {
             set({ createLoading: false });
+        }
+    },
+
+    deleteContact: async (id) => {
+        set({ deleteLoading: id });
+
+        try {
+            await axiosApi.delete(`/contacts/${id}.json`);
+        } finally {
+            set({ deleteLoading: false });
         }
     },
 }));
