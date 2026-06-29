@@ -1,16 +1,19 @@
 import { create } from "zustand";
 import { axiosApi } from "../axiosApi";
-import type { ApiContactList, Contact } from "../types";
+import type { ApiContact, ApiContactList, Contact } from "../types";
 
 interface ContactsState {
     contacts: Contact[];
     loading: boolean;
+    createLoading: boolean;
     getContacts: () => Promise<void>;
+    createContact: (contact: ApiContact) => Promise<void>;
 }
 
 export const useContactStore = create<ContactsState>((set) => ({
     contacts: [],
     loading: false,
+    createLoading: false,
 
     getContacts: async () => {
         set({ loading: true });
@@ -28,6 +31,16 @@ export const useContactStore = create<ContactsState>((set) => ({
             set({ contacts });
         } finally {
             set({ loading: false });
+        }
+    },
+
+    createContact: async (contact) => {
+        set({ createLoading: true });
+
+        try {
+            await axiosApi.post("/contacts.json", contact);
+        } finally {
+            set({ createLoading: false });
         }
     },
 }));
