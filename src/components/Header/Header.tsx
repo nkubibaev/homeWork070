@@ -3,23 +3,35 @@ import { NavLink } from "react-router-dom";
 
 const Header = () => {
     return (
-        <AppBar position="static">
+        <AppBar
+            position="static"
+            color="inherit"
+            elevation={2}
+            sx={{
+                mb: 4,
+                width: "100%"
+            }}
+        >
             <Toolbar>
                 <Typography
                     component={NavLink}
                     to="/"
-                    variant="h5"
+                    variant="h4"
                     sx={{
                         flexGrow: 1,
-                        color: "inherit",
+                        fontWeight: "bold",
                         textDecoration: "none",
-                        fontWeight: 700,
+                        color: "primary.main",
                     }}
                 >
                     Contacts
                 </Typography>
 
-                <Button color="inherit" component={NavLink} to="/contacts/new">
+                <Button
+                    variant="contained"
+                    component={NavLink}
+                    to="/contacts/new"
+                >
                     Add new contact
                 </Button>
             </Toolbar>

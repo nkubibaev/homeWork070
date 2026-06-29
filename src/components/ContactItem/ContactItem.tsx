@@ -12,18 +12,21 @@ const ContactItem = ({ contact, onClick }: Props) => {
             onClick={() => onClick(contact)}
             sx={{
                 mb: 2,
+                borderRadius: 3,
                 cursor: "pointer",
-                transition: "0.2s",
+                transition: ".25s",
+                boxShadow: 2,
+
                 "&:hover": {
-                    boxShadow: 6,
-                    transform: "scale(1.01)",
+                    transform: "translateY(-3px)",
+                    boxShadow: 8,
                 },
             }}
         >
             <CardContent sx={{ display: "flex", alignItems: "center", gap: 2 }}>
-                <Avatar src={contact.photo} sx={{ width: 70, height: 70 }} />
+                <Avatar src={contact.photo} sx={{ width: 75, height: 75 }} />
 
-                <Typography variant="h6" sx={{ fontWeight: 700 }}>
+                <Typography variant="h6" sx={{ fontWeight: "bold" }}>
                     {contact.name}
                 </Typography>
             </CardContent>

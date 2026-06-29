@@ -1,6 +1,7 @@
 import { Avatar, Box, Button, Card, CardContent, CircularProgress, TextField, Typography } from "@mui/material";
-import { type ChangeEvent, type SubmitEvent, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { type ChangeEvent, type SubmitEvent } from "react";
+import { useNavigate, useParams } from "react-router-dom";
 import { useContactStore } from "../../store/useContactStore";
 import type { ApiContact } from "../../types";
 
@@ -12,12 +13,37 @@ const emptyContact: ApiContact = {
 };
 
 const ContactFormPage = () => {
+    const { id } = useParams();
     const navigate = useNavigate();
 
+    const oneContact = useContactStore((state) => state.oneContact);
     const createLoading = useContactStore((state) => state.createLoading);
+    const updateLoading = useContactStore((state) => state.updateLoading);
+    const getOneContact = useContactStore((state) => state.getOneContact);
     const createContact = useContactStore((state) => state.createContact);
+    const updateContact = useContactStore((state) => state.updateContact);
 
     const [contact, setContact] = useState<ApiContact>(emptyContact);
+
+    const isEdit = Boolean(id);
+    const buttonLoading = createLoading || updateLoading;
+
+    useEffect(() => {
+        if (id) {
+            void getOneContact(id);
+        }
+    }, [id, getOneContact]);
+
+    useEffect(() => {
+        if (isEdit && oneContact) {
+            setContact({
+                name: oneContact.name,
+                phone: oneContact.phone,
+                email: oneContact.email,
+                photo: oneContact.photo,
+            });
+        }
+    }, [isEdit, oneContact]);
 
     const changeContact = (e: ChangeEvent<HTMLInputElement>) => {
         const { name, value } = e.target;
@@ -31,15 +57,25 @@ const ContactFormPage = () => {
     const submitForm = async (e: SubmitEvent<HTMLFormElement>) => {
         e.preventDefault();
 
-        await createContact(contact);
+        if (isEdit && id) {
+            await updateContact(id, contact);
+        } else {
+            await createContact(contact);
+        }
+
         navigate("/");
     };
 
     return (
-        <Card sx={{ maxWidth: 700, mx: "auto" }}>
+        <Card sx={{
+            maxWidth: 700,
+            mx: "auto",
+            borderRadius: 4,
+            boxShadow: 6,
+        }}>
             <CardContent>
                 <Typography variant="h4" sx={{ mb: 3, fontWeight: 700 }}>
-                    Add new contact
+                    {isEdit ? "Edit contact" : "Add new contact"}
                 </Typography>
 
                 <Box component="form" onSubmit={submitForm}>
@@ -91,18 +127,18 @@ const ContactFormPage = () => {
                         <Button
                             type="submit"
                             variant="contained"
-                            disabled={createLoading}
+                            disabled={buttonLoading}
                             startIcon={
-                                createLoading ? (
+                                buttonLoading ? (
                                     <CircularProgress size={18} color="inherit" />
                                 ) : null
                             }
                         >
-                            Create
+                            {isEdit ? "Save" : "Create"}
                         </Button>
 
                         <Button variant="outlined" onClick={() => navigate("/")}>
-                            Cancel
+                            Back
                         </Button>
                     </Box>
                 </Box>

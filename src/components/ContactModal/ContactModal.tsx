@@ -1,16 +1,7 @@
-import {
-    Avatar,
-    Box,
-    Button,
-    CircularProgress,
-    Dialog,
-    DialogActions,
-    DialogContent,
-    DialogTitle,
-    Typography,
-} from "@mui/material";
+import { Avatar, Box, Button, CircularProgress, Dialog, DialogActions, DialogContent, DialogTitle, Typography } from "@mui/material";
 import PhoneIcon from "@mui/icons-material/Phone";
 import EmailIcon from "@mui/icons-material/Email";
+import { useNavigate } from "react-router-dom";
 import type { Contact } from "../../types";
 
 interface Props {
@@ -21,7 +12,15 @@ interface Props {
     onDelete: (id: string) => void;
 }
 
-const ContactModal = ({ contact,open,deleteLoading,onClose,onDelete }: Props) => {
+const ContactModal = ({
+                          contact,
+                          open,
+                          deleteLoading,
+                          onClose,
+                          onDelete,
+                      }: Props) => {
+    const navigate = useNavigate();
+
     if (!contact) {
         return null;
     }
@@ -51,6 +50,10 @@ const ContactModal = ({ contact,open,deleteLoading,onClose,onDelete }: Props) =>
             </DialogContent>
 
             <DialogActions>
+                <Button onClick={() => navigate(`/contacts/${contact.id}/edit`)}>
+                    Edit
+                </Button>
+
                 <Button
                     color="error"
                     disabled={isDeleting}
